@@ -7,5 +7,4 @@ bind '"\C-i" menu-complete'
 bind "set show-all-if-ambiguous on"
 bind "set menu-complete-display-prefix on"
 
-# Added by `rbenv init` on Wed Nov 13 12:31:27 PST 2024
-eval "$(rbenv init - --no-rehash bash)"
+command -v rbenv >/dev/null && eval "$(rbenv init - --no-rehash bash)"
