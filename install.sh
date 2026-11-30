@@ -25,6 +25,20 @@ link ~/dotfiles/bash_profile ~/.bash_profile
 link ~/dotfiles/inputrc ~/.inputrc
 link ~/dotfiles/gitconfig ~/.gitconfig
 link ~/dotfiles/tmux.conf ~/.tmux.conf
+
+# Make bash the login shell, if it isn't already
+BASH_PATH="$(command -v bash)"
+if command -v getent >/dev/null; then
+    CURRENT_SHELL="$(getent passwd "$USER" | cut -d: -f7)"
+else
+    CURRENT_SHELL="$SHELL"
+fi
+if [ "$(basename "$CURRENT_SHELL")" != "bash" ]; then
+    # -n: fail instead of prompting for a password (Coder runs this without a terminal)
+    sudo -n chsh -s "$BASH_PATH" "$USER" \
+        || echo "Couldn't change login shell; run: chsh -s $BASH_PATH"
+fi
+
 curl -fLo ~/.vim/autoload/plug.vim --create-dirs \
     https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
 mkdir -p ~/.vim_backups ~/.vim/sessions
