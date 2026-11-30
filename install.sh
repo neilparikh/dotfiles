@@ -1,5 +1,10 @@
 #!/usr/bin/env bash
 
+# Coder clones this repo to ~/.config/coderv2/dotfiles; point ~/dotfiles at
+# wherever it actually lives so the paths below (and in bashrc/vimrc) work
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+[ "$DIR" != "$HOME/dotfiles" ] && ln -sfn "$DIR" "$HOME/dotfiles"
+
 # Symlink $1 to $2, moving any existing file at $2 to $2.bak first
 link() {
     local src="$1" dest="$2"
