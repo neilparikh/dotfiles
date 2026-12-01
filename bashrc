@@ -35,7 +35,7 @@ export PATH="$GOPATH/bin:$PATH"
 # aliases
 alias g=git
 alias prettyjson="python -m json.tool"
-alias ls="ls -G"
+alias ls="ls --color=auto"
 alias t=todo
 alias clclip="echo ' ' | pbcopy"
 alias ag='ag --path-to-ignore ~/.ignore'
